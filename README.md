@@ -22,28 +22,39 @@ This repository contains my hands-on learning and practical work as part of the 
 | Postman | API testing and sending HTTP requests |
 | Git Bash | Command-line operations and Git commands |
 
-service :1  Text to Speech
+# Service 1: Text to Speech
 
-The IBM Watson® Text to Speech service converts written text to natural-sounding speech to provide speech-synthesis capabilities for applications. This curl-based tutorial can help you get started quickly with the service. The examples show you how to call the service's POST and GET /v1/synthesize methods to request an audio stream.
+## Overview
 
--IBM Cloud
+The **IBM Watson Text to Speech** service converts written text into natural-sounding speech. It provides speech synthesis capabilities for applications.
 
-Create an instance of the service:
+This curl-based tutorial demonstrates how to use the IBM Watson Text to Speech API through POST and GET requests to generate audio streams.
 
-Go to the Text to Speech(opens in a new tab) page in the IBM Cloud catalog.
-Sign up for a free IBM Cloud account or log in.
+**Platform:** IBM Cloud
 
-Then click in the TTS service and copy the API KEY and URL from the service credentials.
+---
 
+## Step 1: Create an Instance of the Service
 
-Step : Synthesize text in US English
+1. Visit the IBM Cloud Catalog.
+2. Search for **Text to Speech**.
+3. Create a Text to Speech service instance.
+4. Open the service instance.
+5. Navigate to Service Credentials.
+6. Copy your **API Key** and **URL**.
 
-The following command use the POST /v1/synthesize method to synthesize US English input to audio. The request uses the voice en-US_MichaelV3Voice. It produces audio in the WAV format.
+---
 
-* Now in GITBASH
-IBM Cloud
+## Step 2: Synthesize Text in US English
 
-Replace {apikey} and {url} with your API key and URL.
+The following command uses the POST `/v1/synthesize` method to convert US English text into audio.
+
+**Voice Used:** `en-US_MichaelV3Voice`
+
+**Audio Format:** WAV
+
+### cURL Command
+
 ```bash
 curl -X POST -u "apikey:{apikey}" \
 --header "Content-Type: application/json" \
@@ -52,5 +63,51 @@ curl -X POST -u "apikey:{apikey}" \
 --output hello_world.wav \
 "{url}/v1/synthesize?voice=en-US_MichaelV3Voice"
 ```
+
+### Command Explanation
+
+| Parameter | Description |
+|---|---|
+| `-X POST` | Sends a POST request |
+| `-u` | Provides API authentication |
+| `Content-Type` | Specifies JSON request data |
+| `Accept` | Specifies WAV audio output |
+| `--data` | Provides the text to convert |
+| `--output` | Saves the generated audio file |
+| `voice` | Selects the English voice |
+
+---
+
+## Step 3: Execute the Command
+
+1. Open Git Bash.
+2. Paste the cURL command.
+3. Replace `{apikey}` with your actual IBM Cloud API Key.
+4. Replace `{url}` with your service URL.
+5. Execute the command.
+
+---
+
+## Step 4: Output
+
+After successful execution, the generated speech audio will be saved as:
+
+`hello_world.wav`
+
+You can open the WAV file and listen to the synthesized speech.
+
+---
+
+## Learning Outcomes
+
+- Learned how IBM Watson Text to Speech works.
+- Understood API authentication using API Keys.
+- Practiced sending POST requests using cURL.
+- Learned how to convert text into speech.
+- Generated and downloaded an audio file in WAV format.
+
+---
+
+**Technology Used:** IBM Cloud | IBM Watson TTS | cURL | Git Bash
 
 
