@@ -413,6 +413,37 @@ https://<your-cloudant-url>/studentdb/<document-id>?rev=<latest-revision-id>
 
 This request deletes the specified document using its document ID and latest revision ID.
 
+##IBM Cloudant with Postman – Workflow Diagram
+     IBM CLOUD
+         |
+         ▼
+  CLOUDANT SERVICE
+         |
+         ▼
+ SERVICE CREDENTIALS
+         |
+         ▼
+      POSTMAN
+         |
+         ▼
+  BASIC AUTHENTICATION
+         |
+         ▼
+   CLOUDANT DATABASE
+         |
+         ▼
+    CRUD OPERATIONS
+         |
+    ┌────┼────┬────┐
+    ▼    ▼    ▼    ▼
+  CREATE READ UPDATE DELETE
+         |
+         ▼
+    JSON DOCUMENTS
+         |
+         ▼
+    SUCCESSFUL RESULT
+
 ## 10. Learning Outcomes
 
 - Learned how to create an IBM Cloudant service instance.
