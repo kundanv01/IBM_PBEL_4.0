@@ -63,19 +63,6 @@ curl -X POST -u "apikey:{apikey}" \
 --output hello_world.wav \
 "{url}/v1/synthesize?voice=en-US_MichaelV3Voice"
 ```
-
-### Command Explanation
-
-| Parameter | Description |
-|---|---|
-| `-X POST` | Sends a POST request |
-| `-u` | Provides API authentication |
-| `Content-Type` | Specifies JSON request data |
-| `Accept` | Specifies WAV audio output |
-| `--data` | Provides the text to convert |
-| `--output` | Saves the generated audio file |
-| `voice` | Selects the English voice |
-
 ---
 
 ## Step 3: Execute the Command
