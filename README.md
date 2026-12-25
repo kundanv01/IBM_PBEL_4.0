@@ -237,20 +237,7 @@ After completing this practical, I learned:
 
 ---
 
-## 9. Technologies and Tools Used
-
-| Technology / Tool | Purpose |
-|---|---|
-| IBM Cloud | Cloud computing platform |
-| IBM Watson Speech to Text | Speech recognition service |
-| Git Bash | Executing cURL commands |
-| cURL | Sending API requests |
-| FLAC | Audio input format |
-| JSON | Receiving transcription results |
-
----
-
-## 10. Conclusion
+## 9. Conclusion
 
 IBM Watson Speech to Text provides an effective way to convert audio into written text using cloud-based speech recognition.
 
