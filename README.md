@@ -36,7 +36,7 @@ Sign up for a free IBM Cloud account or log in.
 Then click in the TTS service and copy the API KEY and URL from the service credentials.
 
 
-Step 1: Synthesize text in US English
+Step : Synthesize text in US English
 
 The following command use the POST /v1/synthesize method to synthesize US English input to audio. The request uses the voice en-US_MichaelV3Voice. It produces audio in the WAV format.
 
@@ -44,10 +44,13 @@ The following command use the POST /v1/synthesize method to synthesize US Englis
 IBM Cloud
 
 Replace {apikey} and {url} with your API key and URL.
-```json
-$ curl -X POST -u "apikey:{apikey}" --header "Content-Type: application/json" --header "Accept: audio/wav" --data "{\"text\":\"hello world\"}" --output hello_world.wav "{url}/v1/synthesize?voice=en-US_MichaelV3Voice"
+```bash
+curl -X POST -u "apikey:{apikey}" \
+--header "Content-Type: application/json" \
+--header "Accept: audio/wav" \
+--data "{\"text\":\"hello world\"}" \
+--output hello_world.wav \
+"{url}/v1/synthesize?voice=en-US_MichaelV3Voice"
+```
 
-
-$ curl -X POST -u "apikey:{apikey}" --header "Content-Type: application/json" --data "{\"text\":\"hello world\"}" --output hello_world.ogg "{url}/v1/synthesize?voice=en-US_AllisonV3Voice"
-Replace {apikey} and {url} with your API key and URL.
 
