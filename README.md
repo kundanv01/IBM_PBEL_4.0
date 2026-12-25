@@ -250,7 +250,6 @@ Through this practical, I learned how to create a service instance, configure AP
 
 
 # Service 3: IBM Cloudant Using Postman
-# IBM Cloudant Using Postman
 
 ## 1. Introduction
 
