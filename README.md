@@ -97,4 +97,163 @@ You can open the WAV file and listen to the synthesized speech.
 
 **Technology Used:** IBM Cloud | IBM Watson TTS | cURL | Git Bash
 
+# Service 2: Speech to Text
 
+## 1. Overview
+
+The IBM Watson Speech to Text service converts spoken audio into written text using advanced speech recognition technology.
+
+It allows applications to recognize human speech and generate text transcripts from audio files. IBM Watson processes the uploaded audio and returns the recognized speech in JSON format.
+
+**Platform:** IBM Cloud  
+**Service:** IBM Watson Speech to Text  
+**Audio Format:** FLAC (.flac)  
+**Tools Used:** Git Bash, cURL
+
+---
+
+## 2. Create an Instance of the Service
+
+Follow these steps to create an IBM Watson Speech to Text service instance:
+
+1. Visit the IBM Cloud Catalog.
+2. Search for Speech to Text.
+3. Select the IBM Watson Speech to Text service.
+4. Create a service instance.
+5. Open the created service.
+6. Navigate to Service Credentials.
+7. Copy the API Key and Service URL.
+
+---
+
+## 3. Prepare an Audio File
+
+Before sending a request, prepare an audio file that contains spoken words.
+
+**Input File:** `audio-file.flac`
+
+**Audio Format:** FLAC
+
+The audio file should contain clear speech to achieve better transcription results.
+
+Keep the audio file in your Git Bash working directory.
+
+---
+
+## 4. Convert Speech into Text
+
+The following cURL command uses the POST `/v1/recognize` API method to upload an audio file and convert spoken words into written text.
+
+**Language Model:** en-US  
+**Input Format:** audio/flac
+
+### cURL Command
+
+```bash
+curl -X POST -u "apikey:{apikey}" \
+--header "Content-Type: audio/flac" \
+--data-binary @{path_to_file}audio-file.flac \
+"{url}/v1/recognize"
+```
+
+---
+
+## 5. Execute the Command Using Git Bash
+
+Follow these steps to execute the API request:
+
+1. Open Git Bash.
+2. Navigate to the folder containing your FLAC audio file.
+3. Copy the above cURL command.
+4. Replace `{apikey}` with your actual IBM Cloud API Key.
+5. Replace `{url}` with your Speech to Text service URL.
+6. Execute the command.
+7. Wait for IBM Watson to process the audio file.
+
+---
+
+## 6. Understanding the JSON Response
+
+After successful execution, IBM Watson returns the recognized speech in JSON format.
+
+### Sample JSON Response
+
+```json
+{
+  "result_index": 0,
+  "results": [
+    {
+      "alternatives": [
+        {
+          "transcript": "Hello world",
+          "confidence": 0.96
+        }
+      ],
+      "final": true
+    }
+  ]
+}
+```
+
+### Response Explanation
+
+| Parameter | Description |
+|---|---|
+| `result_index` | Indicates the result index |
+| `results` | Contains speech recognition results |
+| `alternatives` | Contains possible transcription results |
+| `transcript` | Displays the recognized text |
+| `confidence` | Indicates the confidence score |
+| `final` | Indicates whether the result is final |
+
+---
+
+## 7. cURL Command Explanation
+
+| Parameter | Description |
+|---|---|
+| `-X POST` | Sends a POST request |
+| `-u` | Provides API authentication |
+| `Content-Type` | Specifies the audio file format |
+| `audio/flac` | Indicates FLAC audio input |
+| `--data-binary` | Uploads the audio file |
+| `audio-file.flac` | Input audio file |
+| `/v1/recognize` | Speech recognition API endpoint |
+| `model=en-US` | Selects the US English speech recognition model |
+
+---
+
+## 8. Learning Outcomes
+
+After completing this practical, I learned:
+
+- How IBM Watson Speech to Text works.
+- How to create a Speech to Text service instance on IBM Cloud.
+- How to authenticate API requests using API Keys.
+- How to upload FLAC audio files using cURL.
+- How to execute POST requests through Git Bash.
+- How to convert spoken words into written text.
+- How to understand and interpret JSON API responses.
+
+---
+
+## 9. Technologies and Tools Used
+
+| Technology / Tool | Purpose |
+|---|---|
+| IBM Cloud | Cloud computing platform |
+| IBM Watson Speech to Text | Speech recognition service |
+| Git Bash | Executing cURL commands |
+| cURL | Sending API requests |
+| FLAC | Audio input format |
+| JSON | Receiving transcription results |
+
+---
+
+## 10. Conclusion
+
+IBM Watson Speech to Text provides an effective way to convert audio into written text using cloud-based speech recognition.
+
+Through this practical, I learned how to create a service instance, configure API credentials, upload FLAC audio files, execute API requests using Git Bash, and retrieve recognized text in JSON format.
+
+**Reference:** [IBM Watson Speech to Text Documentation](https://cloud.ibm.com/docs/speech-to-text)
