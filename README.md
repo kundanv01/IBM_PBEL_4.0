@@ -25,9 +25,7 @@ This repository contains my hands-on learning and practical work as part of the 
 service :1  Text to Speech
 The IBM Watson® Text to Speech service converts written text to natural-sounding speech to provide speech-synthesis capabilities for applications. This curl-based tutorial can help you get started quickly with the service. The examples show you how to call the service's POST and GET /v1/synthesize methods to request an audio stream.
 
-IBM Cloud
-
-IBM Cloud
+*IBM Cloud
 
 Create an instance of the service:
 
@@ -48,9 +46,19 @@ Step 1: Synthesize text in US English
 
 The following command use the POST /v1/synthesize method to synthesize US English input to audio. The request uses the voice en-US_MichaelV3Voice. It produces audio in the WAV format.
 
-Now in GITBASH
+* Now in GITBASH
 IBM Cloud
 
 Replace {apikey} and {url} with your API key and URL.
-curl -X POST -u "apikey:{apikey}" --header "Content-Type: application/json" --header "Accept: audio/wav" --data "{\"text\":\"hello world\"}" --output hello_world.wav "{url}/v1/synthesize?voice=en-US_MichaelV3Voice"
+$ curl -X POST --header "Authorization: Bearer {token}" --header "Content-Type: application/json" --header "Accept: audio/wav" --data "{\"text\":\"hello world\"}" --output hello_world.wav "{url}/v1/synthesize?voice=en-US_MichaelV3Voice"
+
+Step 2: Use a different voice and audio format
+
+The following command again uses the POST /v1/synthesize method to synthesize the same US English input to audio. But this request uses the voice en-US_AllisonV3Voice and explicitly requests audio in the default Ogg format.
+Issue the following command to synthesize the string "hello world" but with a different voice. The request produces an Ogg file that is named hello_world.ogg.
+
+Replace {apikey} and {url} with your API key and URL.
+
+$ curl -X POST -u "apikey:{apikey}" --header "Content-Type: application/json" --data "{\"text\":\"hello world\"}" --output hello_world.ogg "{url}/v1/synthesize?voice=en-US_AllisonV3Voice"
+Replace {apikey} and {url} with your API key and URL.
 
