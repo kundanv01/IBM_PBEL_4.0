@@ -97,6 +97,8 @@ You can open the WAV file and listen to the synthesized speech.
 
 **Technology Used:** IBM Cloud | IBM Watson TTS | cURL | Git Bash
 
+
+
 # Service 2: Speech to Text
 
 ## 1. Overview
@@ -245,7 +247,9 @@ Through this practical, I learned how to create a service instance, configure AP
 
 **Reference:** [IBM Watson Speech to Text Documentation](https://cloud.ibm.com/docs/speech-to-text)
 
-## Service 3: IBM Cloudant Using Postman
+
+
+# Service 3: IBM Cloudant Using Postman
 
 ## 1. Introduction
 
